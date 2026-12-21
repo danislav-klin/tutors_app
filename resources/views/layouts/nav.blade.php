@@ -57,14 +57,14 @@
         <div class="hidden items-center gap-3 lg:flex">
             @guest
                 <a
-                    href=""
+                    href="{{ route('auth') }}"
                     class="rounded-xl px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-100"
                 >
                     Войти
                 </a>
 
                 <a
-                    href=""
+                    href="{{ route('register') }}"
                     class="rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
                 >
                     Зарегистрироваться
