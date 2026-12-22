@@ -13,9 +13,7 @@
 
             {{-- Заголовок --}}
             <div class="text-center">
-                <span class="inline-flex rounded-full bg-orange-100 px-4 py-2 text-xs font-bold uppercase tracking-wider text-orange-800">
-                    Личный кабинет
-                </span>
+                
 
                 <h1 class="mt-4 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
                     С возвращением!
@@ -47,7 +45,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="" class="space-y-6">
+                <form method="POST" action="{{ route('login.store') }}" class="space-y-6">
                     @csrf
 
                     <div>
@@ -120,7 +118,7 @@
                     Нет аккаунта?
 
                     <a
-                        href=""
+                        href="{{ route('register') }}"
                         class="font-semibold text-orange-700 transition hover:text-orange-900"
                     >
                         Зарегистрироваться

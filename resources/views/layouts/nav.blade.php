@@ -38,12 +38,11 @@
                 Возможности
             </a>
 
-            <a
-                href=""
-                class="transition hover:text-orange-700"
-            >
+            {{-- Заменить ссылкой, когда появится маршрут справочника --}}
+            <span class="text-stone-400">
                 Справочник
-            </a>
+                <span class="sr-only"> — скоро</span>
+            </span>
 
             <a
                 href="{{ route('home') }}#for-tutors"
@@ -57,8 +56,8 @@
         <div class="hidden items-center gap-3 lg:flex">
             @guest
                 <a
-                    href="{{ route('auth') }}"
-                    class="rounded-xl px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-100"
+                    href="{{ route('login') }}"
+                    class="rounded-xl px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
                 >
                     Войти
                 </a>
@@ -70,12 +69,20 @@
                     Зарегистрироваться
                 </a>
             @else
-                <a
-                    href=""
-                    class="rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
-                >
-                    Мой профиль
-                </a>
+                <span class="text-sm font-medium text-stone-600">
+                    {{ auth()->user()->first_name }}
+                </span>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+
+                    <button
+                        type="submit"
+                        class="rounded-xl border border-stone-200 px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                    >
+                        Выйти
+                    </button>
+                </form>
             @endguest
         </div>
 
@@ -92,10 +99,7 @@
                     stroke-width="1.8"
                     aria-hidden="true"
                 >
-                    <path
-                        stroke-linecap="round"
-                        d="M4 7h16M4 12h16M4 17h16"
-                    />
+                    <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
 
                 Меню
@@ -119,12 +123,11 @@
                     Возможности
                 </a>
 
-                <a
-                    href=""
-                    class="block rounded-xl px-4 py-3 text-sm font-medium text-stone-700 transition hover:bg-orange-50"
-                >
+                {{-- Заменить ссылкой, когда появится маршрут справочника --}}
+                <span class="block px-4 py-3 text-sm font-medium text-stone-400">
                     Справочник
-                </a>
+                    <span class="text-xs">— скоро</span>
+                </span>
 
                 <a
                     href="{{ route('home') }}#for-tutors"
@@ -136,28 +139,37 @@
                 <div class="mt-2 space-y-2 border-t border-stone-100 pt-2">
                     @guest
                         <a
-                            href=""
+                            href="{{ route('login') }}"
                             class="block rounded-xl px-4 py-3 text-sm font-semibold text-stone-700 transition hover:bg-orange-50"
                         >
                             Войти
                         </a>
 
                         <a
-                            href=""
+                            href="{{ route('register') }}"
                             class="block rounded-xl bg-orange-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-orange-700"
                         >
                             Зарегистрироваться
                         </a>
                     @else
-                        <a
-                            href=""
-                            class="block rounded-xl bg-orange-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-orange-700"
-                        >
-                            Мой профиль
-                        </a>
+                        <p class="px-4 py-2 text-sm font-medium text-stone-600">
+                            {{ auth()->user()->first_name }}
+                        </p>
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="block w-full rounded-xl border border-stone-200 px-4 py-3 text-center text-sm font-semibold text-stone-700 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-800"
+                            >
+                                Выйти
+                            </button>
+                        </form>
                     @endguest
                 </div>
             </nav>
         </details>
+
     </div>
 </header>
