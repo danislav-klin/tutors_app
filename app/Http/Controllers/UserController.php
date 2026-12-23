@@ -17,15 +17,15 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'first_name' => ['required','string','max:255',],
-            'last_name' => ['required','string','max:255',],
-            'middle_name' => ['nullable','string','max:255',],
-            'email' => ['required','string','email','max:255','unique:users,email',],
-            'phone' => ['required','string','max:30',],
-            'grade' => ['required','integer',Rule::in([8, 9, 10, 11]),],
-            'city' => ['required','string','max:255',],
-            'timezone' => ['required','timezone',],
-            'password' => ['required','string','min:8','confirmed',],
+            'first_name' => ['required', 'string', 'max:255',],
+            'last_name' => ['required', 'string', 'max:255',],
+            'middle_name' => ['nullable', 'string', 'max:255',],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email',],
+            'phone' => ['required', 'string', 'max:30',],
+            'grade' => ['required', 'integer', Rule::in([8, 9, 10, 11]),],
+            'city' => ['required', 'string', 'max:255',],
+            'timezone' => ['required', 'timezone',],
+            'password' => ['required', 'string', 'min:8', 'confirmed',],
         ]);
 
         // Пароль хешируется автоматически благодаря
@@ -39,7 +39,7 @@ class UserController extends Controller
         $request->session()->regenerate();
 
         // Пока кабинета нет, перенаправляем на главную.
-        return redirect()->route('home');
+        return redirect()->route('student.dashboard');
     }
 
     /**
@@ -63,9 +63,12 @@ class UserController extends Controller
         // Защита сессии после успешного входа.
         $request->session()->regenerate();
 
-        // Если пользователь пытался открыть защищённую страницу,
-        // вернём его на неё. Иначе — на главную.
-        return redirect()->intended(route('home'));
+        if ($request->user()->role === 'student') {
+            return redirect()->intended(route('student.dashboard'));
+        }
+
+        // Временно: кабинеты администратора и репетитора ещё не созданы.
+        return redirect()->route('home');
     }
 
     /**
@@ -78,6 +81,6 @@ class UserController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home');
+        return redirect()->route('login');
     }
 }

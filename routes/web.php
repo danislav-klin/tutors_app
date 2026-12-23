@@ -1,30 +1,55 @@
 <?php
 
 use App\Http\Controllers\UserController;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-// Главная страница.
+
 Route::view('/', 'pages.home')->name('home');
 
-// Страницы и действия только для гостей.
 Route::middleware('guest')->group(function () {
-    // Показать форму регистрации.
-    Route::view('/register', 'auth.register')->name('register');
+    // Регистрация ученика.
+    Route::view('/register', 'auth.register')
+        ->name('register');
 
-    // Обработать форму регистрации.
     Route::post('/register', [UserController::class, 'store'])
         ->name('register.store');
 
-    // Показать страницу входа.
-    Route::view('/auth', 'auth.auth')->name('login');
-
+    // Вход.
+    Route::view('/auth', 'auth.auth')
+        ->name('login');
 
     Route::post('/auth', [UserController::class, 'login'])
         ->middleware('throttle:5,1')
         ->name('login.store');
 });
 
-Route::post('/logout', [UserController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [UserController::class, 'logout'])
+        ->name('logout');
+
+    Route::middleware('role:student')
+        ->prefix('student')
+        ->name('student.')
+        ->group(function () {
+            
+            Route::view('/dashboard', 'student.dashboard')
+                ->name('dashboard');
+        });
+
+    Route::middleware('role:tutor')
+        ->prefix('tutor')
+        ->name('tutor.')
+        ->group(function () {
+            // В будущем:
+            // Route::get('/dashboard', ...)->name('dashboard');
+        });
+
+    Route::middleware('role:admin')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            // В будущем:
+            // Route::get('/dashboard', ...)->name('dashboard');
+        });
+});

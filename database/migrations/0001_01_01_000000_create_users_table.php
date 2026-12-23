@@ -22,7 +22,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('grade');
             $table->string('city');
             $table->string('timezone');
-
+            $table->string('role')->default('student');
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
